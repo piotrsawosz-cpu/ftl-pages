@@ -148,7 +148,7 @@ const sh=(id,gid,t,file)=>[{t,u:`https://docs.google.com/spreadsheets/d/${id}/ed
 const NOSHEET=[{x:'No leads tab yet.'}];
 const lnk=(t,u,m,s)=>({t,u,m,s});
 
-const SPORTS=[['flag','Flag Football'],['soccer','Youth Soccer'],['vb','Volleyball']];
+const SPORTS=[['flag','Flag Football'],['soccer','Youth Soccer'],['vb','Volleyball'],['pro','Pro Soccer']];
 const C=[
 {sp:'flag',name:'Margate Free Clinic',type:'Clinic',st:'live',when:'Sat Dec 5, 2026 · 3:30–5:30 PM',
  issues:[],
@@ -276,6 +276,14 @@ const C=[
  ['Workflows',[gwf('786f25c4-16fa-4213-8596-0f427b27d118','Volleyball - Thanksgiving Camp Registration'),gwf('4e65fd61-bf8f-444b-bd68-6c121a0de37c','FTLVB - Thanksgiving Volleyball Camp','draft')]],
  ['HubSpot segments',[ls(2381,'Thanksgiving Camp 2026 | Current + Engaged',3483)]]
  ]},
+{sp:'pro',name:'Street Team · Event Sign-Up',type:'Evergreen',st:'evergreen',when:'Always on · reusable at every event',
+ note:'Welcome email is TEST copy and the workflow is off. Replace the copy, publish the email, then turn the workflow on.',issues:[],
+ g:[
+ ['HubSpot form',fm('9f54966e-56fe-410c-999b-5d0ba5bb2472','Street Team | Event Sign-Up (reusable)')],
+ ['Workflows',[wf(1940680250,'Form submission → welcome email',0)]],
+ ['HubSpot segments',[sup]],
+ ['Emails (HubSpot)',[em(229161924756,'Welcome email (TEST copy)')]]
+ ]},
 {sp:'vb',name:'Volleyball always-on',type:'Evergreen',st:'evergreen',when:'Always on',
  g:[
  ['Workflows',[gwf('4ffcbeee-ae03-4002-af7f-9a5737c4e5cd','Volleyball - Beach Registration'),gwf('4f0d1d15-eea6-4e95-bb7f-fb39ca17bed9','Volleyball - Grass Tournament Registration'),gwf('026f9382-b7ea-4ddb-9abd-8534c8f55005','Volleyball - Private Evaluations Registration'),gwf('ea47c62d-6052-4afb-a072-e9031ddfbc9b','Volleyball - Black Friday Hoodie Sale'),wf(1925675835,'Beach Volleyball interest form',1)]],
@@ -310,7 +318,7 @@ document.getElementById('types').innerHTML=TYPES.map(t=>`<button class="tf" data
 const linkHtml=l=>l.x?`<div class="l"><span class="x">${esc(l.x)}</span></div>`:
  `<div class="l"><i class="d ${l.s||''}"></i><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a><span class="m">${esc(l.m||'')}</span></div>`;
 const OPEN=new Set();
-const SPC={flag:'#00b386',soccer:'#2f6fed',vb:'#f07b00'};
+const SPC={flag:'#00b386',soccer:'#2f6fed',vb:'#f07b00',pro:'#001434'};
 const CATS=[{k:'Pages',c:'#2f6fed',re:/page|redirect|short/i},{k:'Registration',c:'#00a37a',re:/playmetrics|registration|organizer/i},{k:'HubSpot',c:'#f05a28',re:/hubspot|segment|email/i},{k:'Automations',c:'#7c4dff',re:/workflow/i},{k:'Leads sheet',c:'#188038',re:/sheet/i},{k:'Ads & code',c:'#d81b60',re:/./}];
 const campHtml=c=>{const ni=(c.issues||[]).length;
  const buckets=CATS.map(cat=>({...cat,gs:[]}));
