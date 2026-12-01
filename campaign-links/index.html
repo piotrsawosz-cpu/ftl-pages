@@ -46,8 +46,17 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .sports a small{font-weight:600;margin-left:5px;color:var(--soft)}
 main{padding-block:24px 60px}
 .sport{scroll-margin-top:70px;margin-bottom:38px}
-.sport h2{font:400 30px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 14px;display:flex;align-items:baseline;gap:12px}
-.sport h2 span{font:500 14px "Hanken Grotesk",sans-serif;text-transform:none;color:var(--soft)}
+.sport h2{font:400 26px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 12px;display:flex;align-items:baseline;gap:12px;background:var(--sp);color:#fff;padding:12px 18px;border-radius:12px}
+.sport h2 span{font:600 14px "Hanken Grotesk",sans-serif;text-transform:none;color:#fff;opacity:.85}
+.sports a i,.g h4 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.camp summary h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sp);margin-right:9px;vertical-align:2px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:14px 18px 4px}
+.tab{font:700 14px "Hanken Grotesk",sans-serif;padding:8px 13px;border-radius:999px;cursor:pointer;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 9%,var(--card));color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
+.tab small{font-weight:600;margin-left:6px;opacity:.8}
+.tab[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}
+.tab:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.panel{padding-bottom:16px}
+.panel .issues{margin-top:10px}
 .camp{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
 .camp:hover{border-color:color-mix(in srgb,var(--soft) 45%,var(--line))}
 .camp summary{list-style:none;cursor:pointer}
@@ -66,6 +75,13 @@ main{padding-block:24px 60px}
 .st-setup{background:var(--amberbg);color:light-dark(#7a5400,#ffd166)}
 .st-ended,.st-evergreen{background:var(--chip);color:var(--soft)}
 .st-paused{background:var(--amberbg);color:light-dark(#7a5400,#ffd166)}
+.info{padding:12px 18px 0;max-width:760px}
+.info h4{font-size:14px;font-weight:700;color:var(--soft);margin:16px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.info p{margin:0 0 12px;font-size:16px}
+.info dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 20px;margin:0}
+.info dt{font-weight:700;color:var(--soft)}
+.info dd{margin:0;font-size:16px}
+@media(max-width:620px){.info dl{grid-template-columns:minmax(0,1fr);gap:2px}.info dd{margin-bottom:8px}}
 .note{padding:10px 18px 0;color:var(--soft);font-size:14px;margin:0}
 .issues{margin:12px 18px 0;padding:10px 14px;border-radius:10px;background:var(--pinkbg);font-size:14px}
 .issues b{color:light-dark(#b0123a,#ff8aa3)}
@@ -227,6 +243,13 @@ const C=[
  ['Google Sheets leads tab',NOSHEET],
  ['Code',[code('soccer-youth-5v5-winter-invitational-2026-12')]]
  ]},
+{sp:'soccer',name:'Elite Winter Training Camp',type:'Camp',st:'setup',when:'Dec 21–23, 2026 · NSU Gessner Field',
+ issues:['Time says <b>6:00 AM–7:30 PM each day</b>, but the price says <b>"all three mornings"</b>. Confirm the real hours (6:00–7:30 AM?) before building the page.'],
+ note:'No landing page, form or workflow yet.',
+ g:[
+ ['HubSpot segments',[ls(2417,'PlayMetrics · Elite Winter Training Camp',0)]],
+ ['Google Sheets leads tab',NOSHEET]
+ ]},
 {sp:'soccer',name:'Thanksgiving Camp 2026',type:'Camp',st:'ended',when:'Thanksgiving week, Nov 2026',
  g:[
  ['PlayMetrics links',[pm('tg',132262,null,'Camp registration')]],
@@ -260,6 +283,20 @@ const C=[
  ]}
 ];
 
+const INFO={
+'Margate Free Clinic':{a:'Free afternoon flag football clinic: position-specific skill stations, then a scrimmage for every age group, coached by NFL alumni and pro flag players.',r:[['Date','Sat, Dec 5, 2026'],['Time','3:30–5:30 PM · arrive early for check-in'],['Location','Margate Sports Complex, 1695 Banks Rd, Margate, FL 33063'],['Ages','Boys and girls 5–18, split into age groups'],['Price','Free · waiver signed in PlayMetrics'],['Coaches','Chris Chambers (former Miami Dolphins WR) and Donnell Bennett (former Kansas City Chiefs, FTL Flag GM)'],['Bring','Cleats and a water bottle. All other gear provided']]},
+'Flag Winter Camp':{a:'Three-day winter break flag football camp: position-specific skill stations and activities, then a scrimmage for every age group, every day.',r:[['Dates','Mon–Wed, Dec 28–30, 2026 · registration closes Dec 29'],['Time','Full day 9:00 AM–5:00 PM · half day 9:00 AM–1:00 PM'],['Location','AutoNation Field, 7601 SW 39th St, Davie, FL 33328'],['Ages','Boys and girls 5–18, split into age groups'],['Price','Full day $75/day or $199 for all 3 days · Half day $55/day or $149 for all 3 days'],['Coaches','FTL Flag staff, NFL alumni and pro flag players']]},
+'Free Clinic Dec 29':{r:[['Date','Tue, Dec 29, 2026'],['Price','Free'],['Still to set','Time, location, ages']]},
+'Youth Co-Ed Rec · Spring 2027':{a:'Fast, non-contact flag football for every kid: one practice and one game a week, February to April.',r:[['Season','Feb 8 – Apr 15, 2027 · registration closes Feb 4'],['Schedule','Mon & Thu, 6:30–8:00 PM'],['Location','Goodwin Field, NSU, 3551 College Ave, Davie, FL'],['Ages','5–18, boys and girls play together'],['Format','5v5 and 7v7'],['Price','$349 per player · early bird $299 until Jan 8, 2027'],['Included','10 games plus a weekly practice, paid pro coaches, reversible jersey and flag belt, team placement by age']]},
+'Rank Up National Tournament':{a:'Partner tournament run by Rank Up. FTL promotes it.',r:[['Dates','Dec 4–6, 2026'],['Format','Tackle football (11v11 or 8v8 still to confirm)'],['Entry fee','$200 per team on SquadUp']]},
+'Turkey Day Invitational (Gobbler)':{a:'Thanksgiving morning adult men’s 7v7: play your games, then home for dinner.',r:[['Date','Thu, Nov 26, 2026'],['Location','Goodwin Field, 3551 College Ave, Davie, FL 33314'],['Division','Men’s 18+ · 7v7'],['Entry fee','$300 per team (SquadUp)'],['Games','2 × 20 min, running clock']]},
+'Juniors Rec Academy · Winter 2026–27':{a:'Fun, team-first recreational soccer: two one-hour sessions a week, with games.',r:[['Season','Dec 14, 2026 – Mar 5, 2027 · registration closes Fri, Dec 11'],['Schedule','Mon & Fri, 6:30–7:30 PM'],['Location','Goodwin Field, NSU, 6880 Mary McCahill Dr, Davie, FL 33314'],['Ages','4–12, boys and girls, beginners welcome'],['Price','$199 per player, full season'],['Coaches','Professional coaches and the club’s pro players']]},
+'5v5 Winter Invitational':{a:'One-day youth 5v5 round robin over winter break. Competitive and rec teams from every club are welcome.',r:[['Date','Sat, Dec 19, 2026'],['Location','Gessner Field, NSU, 6880 Mary McCahill Dr, Davie, FL 33314'],['Divisions','U7–U18 boys and girls · 5v5 including the goalkeeper'],['Entry fee','$400 per team'],['Format','3 games guaranteed · 2 × 12 min halves · roster max 10']]},
+'Elite Winter Training Camp':{a:'High-intensity winter training for competitive players who want to stay sharp over the break. The FTL UTD coaching staff will challenge players to sharpen their technique, read the game faster, and make better decisions under pressure.',r:[['Dates','December 21, 22 and 23, 2026'],['Time','6:00 AM–7:30 PM each day (as given, see note above)'],['Location','NSU – Gessner Field'],['Ages','U12–U18 boys and girls · designed for competitive players'],['Price','$200 per player for all three mornings'],['Training focus','Advanced ball mastery and control, speed and agility, tactical awareness, competitive game situations, and individual player development']]},
+'Thanksgiving Camp 2026':{r:[['Dates','Mon–Wed, Nov 23–25, 2026'],['Location','AutoNation Field / Indoor Gym, Davie'],['Ages','8–14'],['Price','From $60 (flyer: $225/$135 · $170/$105 · $95/$60)']]},
+'Holiday Camp':{r:[['Dates','Dec 21–23, 2026'],['Location','Training facility, Davie'],['Price','$265 early bird with code EARLYBIRD1 · $285 from Dec 16'],['Registration','Praxis form']]}
+};
+C.forEach(c=>{if(INFO[c.name])c.info=INFO[c.name]});
 const TYPES=['All','Clinic','Camp','Rec season','Tournament','Evergreen'];
 const STL={live:'Live',setup:'In setup',ended:'Ended',paused:'Paused',evergreen:'Always on'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -273,23 +310,32 @@ document.getElementById('types').innerHTML=TYPES.map(t=>`<button class="tf" data
 const linkHtml=l=>l.x?`<div class="l"><span class="x">${esc(l.x)}</span></div>`:
  `<div class="l"><i class="d ${l.s||''}"></i><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a><span class="m">${esc(l.m||'')}</span></div>`;
 const OPEN=new Set();
-const campHtml=c=>{const ni=(c.issues||[]).length;return `<details class="camp" data-n="${esc(c.name)}" ${q||OPEN.has(c.name)?'open':''}>
+const SPC={flag:'#00b386',soccer:'#2f6fed',vb:'#f07b00'};
+const CATS=[{k:'Pages',c:'#2f6fed',re:/page|redirect|short/i},{k:'Registration',c:'#00a37a',re:/playmetrics|registration|organizer/i},{k:'HubSpot',c:'#f05a28',re:/hubspot|segment|email/i},{k:'Automations',c:'#7c4dff',re:/workflow/i},{k:'Leads sheet',c:'#188038',re:/sheet/i},{k:'Ads & code',c:'#d81b60',re:/./}];
+const campHtml=c=>{const ni=(c.issues||[]).length;
+ const buckets=CATS.map(cat=>({...cat,gs:[]}));
+ c.g.forEach(g=>buckets.find(b=>b.re.test(g[0])).gs.push(g));
+ const tabs=[];
+ if(c.info||c.note||ni)tabs.push({k:'Overview',c:'#001434',n:ni?ni+' to fix':'',html:`${ni?`<div class="issues"><b>To fix</b><ul>${c.issues.map(i=>`<li>${i}</li>`).join('')}</ul></div>`:''}${c.note?`<p class="note">${esc(c.note)}</p>`:''}${c.info?`<div class="info">${c.info.a?`<p>${esc(c.info.a)}</p>`:''}<dl>${c.info.r.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`:''}`});
+ buckets.filter(b=>b.gs.length).forEach(b=>{const n=b.gs.reduce((t,g)=>t+g[1].filter(l=>l.u).length,0);
+  tabs.push({k:b.k,c:b.c,n:n||'',html:`<div class="groups">${b.gs.map(([h,ls])=>`<div class="g"><h4><i style="background:${b.c}"></i>${esc(h)}</h4>${ls.map(linkHtml).join('')}</div>`).join('')}</div>`})});
+ return `<details class="camp" data-n="${esc(c.name)}" style="--sp:${SPC[c.sp]}" ${q||OPEN.has(c.name)?'open':''}>
  <summary class="ch"><span class="chev"></span><h3>${esc(c.name)}</h3><span class="pill">${esc(c.type)}</span><span class="pill st-${c.st}">${STL[c.st]}</span>${ni?`<span class="pill ibad">${ni} to fix</span>`:''}<span class="when">${esc(c.when)}</span></summary>
- ${c.note?`<p class="note">${esc(c.note)}</p>`:''}
- ${(c.issues||[]).length?`<div class="issues"><b>To fix</b><ul>${c.issues.map(i=>`<li>${i}</li>`).join('')}</ul></div>`:''}
- <div class="groups">${c.g.map(([h,ls])=>`<div class="g"><h4>${esc(h)}</h4>${ls.map(linkHtml).join('')}</div>`).join('')}</div>
+ <div class="tabs" role="tablist">${tabs.map((t,i)=>`<button type="button" class="tab" role="tab" data-i="${i}" aria-selected="${i===0}" style="--c:${t.c}">${esc(t.k)}${t.n?`<small>${esc(t.n)}</small>`:''}</button>`).join('')}</div>
+ ${tabs.map((t,i)=>`<div class="panel" data-i="${i}" ${i?'hidden':''}>${t.html}</div>`).join('')}
 </details>`};
 const match=c=>(type==='All'||c.type===type)&&(!q||JSON.stringify(c).toLowerCase().includes(q));
 
 function render(){
  const vis=C.filter(match);
- document.getElementById('sports').innerHTML=SPORTS.map(([k,n])=>`<a href="#${k}">${n}<small>${vis.filter(c=>c.sp===k).length}</small></a>`).join('');
+ document.getElementById('sports').innerHTML=SPORTS.map(([k,n])=>`<a href="#${k}"><i style="background:${SPC[k]}"></i>${n}<small>${vis.filter(c=>c.sp===k).length}</small></a>`).join('');
  const html=SPORTS.map(([k,n])=>{const cs=vis.filter(c=>c.sp===k);if(!cs.length)return'';
-  return `<section class="sport" id="${k}"><h2>${n}<span>${cs.length} ${cs.length===1?'card':'cards'}</span></h2>${cs.map(campHtml).join('')}</section>`}).join('');
+  return `<section class="sport" id="${k}" style="--sp:${SPC[k]}"><h2>${n}<span>${cs.length} ${cs.length===1?'card':'cards'}</span></h2>${cs.map(campHtml).join('')}</section>`}).join('');
  document.getElementById('out').innerHTML=html||'<p class="empty">Nothing matches that search.</p>';
 }
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
 document.getElementById('types').addEventListener('click',e=>{const b=e.target.closest('.tf');if(!b)return;type=b.dataset.t;document.querySelectorAll('.tf').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+document.getElementById('out').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;const d=b.closest('details');d.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));d.querySelectorAll('.panel').forEach(p=>p.hidden=p.dataset.i!==b.dataset.i)});
 document.getElementById('out').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.camp'))return;d.open?OPEN.add(d.dataset.n):OPEN.delete(d.dataset.n)},true);
 document.getElementById('all').addEventListener('click',e=>{const ds=[...document.querySelectorAll('details.camp')];const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);e.target.textContent=open?'Close all':'Open all'});
 render();
