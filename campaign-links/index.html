@@ -127,7 +127,7 @@ const ad=(act,id,t)=>({t,u:`https://adsmanager.facebook.com/adsmanager/manage/ca
 const code=c=>({t:'Hosted page code (GitHub)',u:'https://github.com/piotrsawosz-cpu/ftl-pages/tree/main/'+c,m:'ftl-pages'});
 const hook=(id)=>({t:'GHL inbound webhook',u:'https://services.leadconnectorhq.com/hooks/'+LOC+'/webhook-trigger/'+id,m:'POST only'});
 const sup=ls(2210,'SUPPRESS | Master (always exclude)',22058);
-const SHEET={x:'Leads tab not found in connected Google accounts. Send Claude the link.'};
+const SHEETS=[{t:'Leads sheet 1',u:'https://docs.google.com/spreadsheets/d/1sFifbulAEVQ8ZDGLPeUogFJMeRV9X_Msg6pf7Vd2haw/edit?gid=1297999400#gid=1297999400',m:'Google Sheets'},{t:'Leads sheet 2',u:'https://docs.google.com/spreadsheets/d/1VuKMOby3gwwDWu4_-kFS4vDN4qolOo6lOY1N8gaDVrg/edit?gid=0#gid=0',m:'Google Sheets'}];
 const lnk=(t,u,m,s)=>({t,u,m,s});
 
 const SPORTS=[['flag','Flag Football'],['soccer','Youth Soccer'],['vb','Volleyball']];
@@ -142,7 +142,7 @@ const C=[
  ['HubSpot form',fm('33cbcb4f-63e8-4434-a2a4-2661e6bcc44a','Flag - Margate clinic Dec 5 2026')],
  ['Workflows',[wf(1937432989,'Clinic emails + texts countdown',1),wf(1935481675,'Form submission → internal lead email',1),gwf('36080541-66a3-48ab-8c12-ee55efcb066d','Flag - FREE Clinic - Margate Dec 5th - Interest From'),gwf('8315a9ee-c38c-4c03-80ee-53ffc030836f','FTL UTD Flag Football - Margate Clinic'),hook('hUc6DRFGRj1EVfZNlrNV')]],
  ['HubSpot segments',[ls(2453,'Margate Clinic Dec 2026 Registrations',102),ls(2454,'Margate Clinic Sign-ups (static)',100),ls(2400,'PlayMetrics · 1-Day Margate Free Clinic Dec 5',25),ls(2401,'PlayMetrics · 1-Day Clinic Margate Dec 5',36),sup]],
- ['Google Sheets leads tab',[SHEET]],
+ ['Google Sheets leads tab',SHEETS],
  ['Emails (HubSpot)',[em(228669053065,'C1 Confirmation'),em(228664490854,'H1 D-5 Coaches'),em(228671698823,'H2 D-4 The day'),em(228669053069,'H3 D-3 Packing list'),em(228664468406,'H4 D-1 Tomorrow'),em(228664490901,'H5 Day of')]],
  ['Meta ads & code',[ad('888785700492703','120252271626050444','Margate Clinic Dec 5 · Leads'),code('flag-clinic-margate-2026-12')]]
  ]},
@@ -156,7 +156,7 @@ const C=[
  ['HubSpot form',fm('fa789180-cac2-4fcf-975a-63cbbda87f99','Flag - Winter camp Dec 28-30 2026')],
  ['Workflows',[wf(1939402794,'Camp emails + texts countdown',1),gwf('4842c211-41d4-4ee5-989d-6250c2004591','Flag - Camp - Winter Camp - Dec 2026 - Interest From'),hook('7KcfDFT0pPrmQbem9TcW')]],
  ['HubSpot segments',[ls(2488,'Davie Camp Dec 2026 Sign-ups (static)',0),ls(2482,'PlayMetrics · Flag Winter Holiday Camp',0),sup]],
- ['Google Sheets leads tab',[SHEET]],
+ ['Google Sheets leads tab',SHEETS],
  ['Emails (HubSpot)',[em(229002302810,'C1 Confirmation'),em(229003241325,'H1 D-5'),em(229002302813,'H2 D-4'),em(229002302816,'H3 D-3 Packing list'),em(228995334165,'H4 D-1'),em(229003241331,'H5 Day of')]],
  ['Code',[code('flag-winter-camp-2026-12')]]
  ]},
@@ -165,7 +165,7 @@ const C=[
  g:[
  ['PlayMetrics links',[pm('flag',132237,1674,'Meta'),pm('flag',132237,1675,'Email'),pm('flag',132237,1676,'Organic'),pm('flag',132237,1677,'Flyer QR'),{x:'No website link yet.'}]],
  ['HubSpot segments',[ls(2402,'PlayMetrics · Flag Free Clinic Dec 29',4)]],
- ['Google Sheets leads tab',[SHEET]]
+ ['Google Sheets leads tab',SHEETS]
  ]},
 {sp:'flag',name:'Youth Co-Ed Rec · Spring 2027',type:'Rec season',st:'live',when:'Feb 8 – Apr 15, 2027 · NSU Davie',
  issues:['The Meta ad URL <b>/flag-registration-spring-2027-ma</b> now redirects to <b>-ma-2</b>, not -ma-1 as the QA doc says. Check which page the ads should land on.','The new hosted pages (/flag-spring-2027-ma, -em, -os, -web, -fl, -thank-you) are built on GitHub but not created in GHL: all return 404.','HubSpot workflow 1921648227 "Assignment and Segments" from the QA doc no longer shows in HubSpot.'],
@@ -177,7 +177,7 @@ const C=[
  ['HubSpot form',fm('65e84157-6f59-4b95-98f9-e830d1d6426c','Flag - spring 2027 registration')],
  ['Workflows',[wf(1917710147,'Registration · note + deal + 5 nurture emails',1),wf(1926532396,'Deal stuck in New Lead 48h → alert',1),wf(1926532468,'Website opt-in → Spring ’27 welcome series',1),wf(1926532451,'New lead handling (Meta + website)',0),gwf('3f97ddd5-97e7-477e-9c5a-c624bf80b879','Flag - Spring 2027 - Registration - Meta Ads - Interest From'),gwf('51c65869-5056-4360-bfcf-9e52ea14c1da','Flag Football - Spring Rec Registration'),hook('dc5b740a-7288-4f50-b1a8-9a76b7143695'),lnk('HubSpot webhook trigger (from GHL)','https://api.hubapi.com/automation/v4/webhook-triggers/45210805/xOdYxDv','POST only')]],
  ['HubSpot segments',[ls(1725,'Spring 2027 Leads - Meta',180),ls(2208,'Spring 2027 Registrations',3),ls(2397,'PlayMetrics · Flag Spring 2027 Rec',18),ls(2371,'Email Push (all tiers)',1494),ls(2375,'Email Push - 1 Hot',237),ls(2377,'Email Push - 2 Fall Families',145),ls(2379,'Email Push - 3 General',1112),ls(1724,'Tag flag_football (Nov 6 snapshot)',1456),sup]],
- ['Google Sheets leads tab',[SHEET]],
+ ['Google Sheets leads tab',SHEETS],
  ['Emails (HubSpot nurture)',[em(226960597936,'Nurture 1'),em(226952119566,'Nurture 2'),em(226951078987,'Nurture 3'),em(226952119569,'Nurture 4'),em(226951078990,'Nurture 5')]],
  ['Docs & code',[lnk('Notion campaign page','https://www.notion.so/41ae4bfde51781faa819e82eca3c2b42','Notion'),lnk('Spring league page','https://ftlflag.com/ftl-flag-spring-league/','ftlflag.com'),code('flag-spring-2027')]]
  ]},
@@ -211,7 +211,7 @@ const C=[
  ['HubSpot form',fm('94b28943-64a4-4c9d-a9d3-2194b084418b','Soccer - Juniors Rec winter 2026-27')],
  ['Workflows',[wf(1937484912,'Sign-up → lead email, confirmation + text, call task, R1–R4',1),gwf('407dbc43-27f1-406e-b007-103be147a8d5','SOCCER REC - Season - Winter Registration'),hook('olYBWSQPSAYwclEIigj9')]],
  ['HubSpot segments',[ls(225,'Juniors Rec - Signups',405),ls(1070,'Juniors Rec - Interested, Not Joined',419),ls(2405,'PlayMetrics · Juniors Academy WINTER',3),ls(2395,'PlayMetrics · Juniors Academy FALL',56),ls(1794,'SEND | Soccer Academy',539),sup]],
- ['Google Sheets leads tab',[SHEET]],
+ ['Google Sheets leads tab',SHEETS],
  ['Meta ads & code',[ad('1739274370631444','52589803804412','Soccer Youth Winter · Leads (FTL Soccer Academy)'),ad('888785700492703','120252310182130444','Earlier copy (FTL UTD Youth)'),code('juniors-rec-winter-2027')]]
  ]},
 {sp:'soccer',name:'5v5 Winter Invitational',type:'Tournament',st:'live',when:'Sat Dec 19, 2026',
@@ -222,7 +222,7 @@ const C=[
  ['Workflows',[gwf('f5eddd1b-1387-4d22-8a4e-f447624fd285','FTL UTD Academy - 5v5 tournament - Dec 19 2026'),hook('SX7mZSZYAVr55cy98ssk')]],
  ['HubSpot form',[{x:'No HubSpot form yet.'}]],
  ['HubSpot segments',[ls(2414,'PlayMetrics · 5v5 Winter Invitational Dec 19',0)]],
- ['Google Sheets leads tab',[SHEET]],
+ ['Google Sheets leads tab',SHEETS],
  ['Code',[code('soccer-youth-5v5-winter-invitational-2026-12')]]
  ]},
 {sp:'soccer',name:'Thanksgiving Camp 2026',type:'Camp',st:'ended',when:'Thanksgiving week, Nov 2026',
@@ -244,7 +244,7 @@ const C=[
  ['Registration',[lnk('Praxis registration form','https://admin.praxissports.com/#/forms/start/3d1a0aee-7d97-49db-a444-9080812e9306','Praxis'),lnk('Instagram post (flyer)','https://www.instagram.com/p/DgXxV4ijM0u/','instagram')]],
  ['Workflows',[gwf('97656e67-65fb-4028-ab1f-fcfb01e57685','Volleyball - Holiday Camp Registration')]],
  ['Meta ads',[ad('888785700492703','120252310207450444','Holiday Camp · Traffic (FTL UTD Youth)'),ad('2003169083902081','120253145051810203','Holiday Camp · Traffic (FTL Volleyball)')]],
- ['Google Sheets leads tab',[SHEET]]
+ ['Google Sheets leads tab',SHEETS]
  ]},
 {sp:'vb',name:'Thanksgiving Camp 2026',type:'Camp',st:'ended',when:'Nov 2026',
  g:[
