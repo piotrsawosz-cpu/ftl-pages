@@ -108,7 +108,7 @@ footer{color:var(--soft);font-size:13px;padding-bottom:40px}
   <div class="top">
     <div>
       <h1>FTL Campaign Links</h1>
-      <p class="lede">Every funnel page, PlayMetrics link, form, workflow and segment for each campaign, by sport. Page status checked live on Dec 1, 2026.</p>
+      <p class="lede">Every funnel page, PlayMetrics link, form, workflow and segment for each campaign, by sport. Page status checked live on Dec 1, 2026. IG DM workflows renamed and fixed Dec 2, 2026.</p>
     </div>
     <div class="stats" id="stats"></div>
   </div>
@@ -158,7 +158,7 @@ const C=[
  ['PlayMetrics links',[pm('margate',132236,1619,'Meta'),pm('margate',132236,1616,'Email'),pm('margate',132236,1618,'Organic'),pm('margate',132236,1641,'Website'),pm('margate',132234,1642,'Flyer QR (program 132234)'),pm('margate',132236,1617,'PlayMetrics message (direct)')]],
  ['Short links & redirects',[{x:'No short links. Flyer QR points straight at the -fl page.'}]],
  ['HubSpot form',fm('33cbcb4f-63e8-4434-a2a4-2661e6bcc44a','Flag - Margate clinic Dec 5 2026')],
- ['Workflows',[wf(1937432989,'Clinic emails + texts countdown',1),wf(1935481675,'Form submission → internal lead email',1),gwf('36080541-66a3-48ab-8c12-ee55efcb066d','Flag - FREE Clinic - Margate Dec 5th - Interest From'),gwf('8315a9ee-c38c-4c03-80ee-53ffc030836f','FTL UTD Flag Football - Margate Clinic'),hook('hUc6DRFGRj1EVfZNlrNV')]],
+ ['Workflows',[wf(1937432989,'Clinic emails + texts countdown',1),wf(1935481675,'Form submission → internal lead email',1),gwf('36080541-66a3-48ab-8c12-ee55efcb066d','Flag - FREE Clinic - Margate Dec 5th - Interest From'),gwf('8315a9ee-c38c-4c03-80ee-53ffc030836f','Flag - IG DM - Free Clinic Margate Dec 5 - MARGATE'),hook('hUc6DRFGRj1EVfZNlrNV')]],
  ['HubSpot segments',[ls(2453,'Margate Clinic Dec 2026 Registrations',102),ls(2454,'Margate Clinic Sign-ups (static)',100),sup]],
  ['Google Sheets leads tab',sh(FLAGSH,1297999400,'FREE Clinic - Margate 5th Dec','Lead Flag Football')],
  ['Emails (HubSpot)',[em(228669053065,'C1 Confirmation'),em(228664490854,'H1 D-5 Coaches'),em(228671698823,'H2 D-4 The day'),em(228669053069,'H3 D-3 Packing list'),em(228664468406,'H4 D-1 Tomorrow'),em(228664490901,'H5 Day of')]],
@@ -192,7 +192,7 @@ const C=[
  ['PlayMetrics links',[pm('spring',131375,null,'Checkout (live funnel)'),pm('flag',131375,1678,'Meta (v2)'),pm('flag',131375,1679,'Email (v2)'),pm('flag',131375,1680,'Organic (v2)'),pm('flag',131375,1681,'Flyer QR (v2)')]],
  ['Short links & redirects',[lnk('-ma → -ma-2 (GHL redirect)',FLAG+'flag-registration-spring-2027-ma','302','redir'),lnk('Old ad URL (dead)',FLAG+'spring-2027-registration-1','404','bad')]],
  ['HubSpot form',fm('65e84157-6f59-4b95-98f9-e830d1d6426c','Flag - spring 2027 registration')],
- ['Workflows',[wf(1917710147,'Registration · note + deal + 5 nurture emails',1),wf(1926532396,'Deal stuck in New Lead 48h → alert',1),wf(1926532468,'Website opt-in → Spring ’27 welcome series',1),wf(1926532451,'New lead handling (Meta + website)',0),gwf('3f97ddd5-97e7-477e-9c5a-c624bf80b879','Flag - Spring 2027 - Registration - Meta Ads - Interest From'),gwf('51c65869-5056-4360-bfcf-9e52ea14c1da','Flag Football - Spring Rec Registration'),hook('dc5b740a-7288-4f50-b1a8-9a76b7143695'),lnk('HubSpot webhook trigger (from GHL)','https://api.hubapi.com/automation/v4/webhook-triggers/45210805/xOdYxDv','POST only')]],
+ ['Workflows',[wf(1917710147,'Registration · note + deal + 5 nurture emails',1),wf(1926532396,'Deal stuck in New Lead 48h → alert',1),wf(1926532468,'Website opt-in → Spring ’27 welcome series',1),wf(1926532451,'New lead handling (Meta + website)',0),gwf('3f97ddd5-97e7-477e-9c5a-c624bf80b879','Flag - Spring 2027 - Registration - Meta Ads - Interest From'),gwf('51c65869-5056-4360-bfcf-9e52ea14c1da','Flag - IG DM - Spring 2027 Rec - SPRING'),hook('dc5b740a-7288-4f50-b1a8-9a76b7143695'),lnk('HubSpot webhook trigger (from GHL)','https://api.hubapi.com/automation/v4/webhook-triggers/45210805/xOdYxDv','POST only')]],
  ['HubSpot segments',[ls(1725,'Spring 2027 Leads - Meta',180),ls(2208,'Spring 2027 Registrations',3),ls(2371,'Email Push (all tiers)',1494),ls(2375,'Email Push - 1 Hot',237),ls(2377,'Email Push - 2 Fall Families',145),ls(2379,'Email Push - 3 General',1112),ls(1724,'Tag flag_football (Nov 6 snapshot)',1456),sup]],
  ['Google Sheets leads tab',sh(FLAGSH,0,'Spring 2027 - Registration','Lead Flag Football')],
  ['Emails (HubSpot nurture)',[em(226960597936,'Nurture 1'),em(226952119566,'Nurture 2'),em(226951078987,'Nurture 3'),em(226952119569,'Nurture 4'),em(226951078990,'Nurture 5')]],
@@ -214,7 +214,7 @@ const C=[
 {sp:'flag',name:'Flag link in bio + other GHL',type:'Evergreen',st:'evergreen',when:'Always on',
  g:[
  ['Pages',[pg(FLAG,'flag-link-in-bio','Flag link in bio','ok'),fn('eB5wMCh3cioLVRvQGzg3','Flag Link in Bio')]],
- ['Workflows',[gwf('b1b41f2b-421d-4cb4-a5e4-a90510ee8b1b','Flag Football - Holiday Cup Registration'),wf(1922900136,'Flag - Website Form Submissions',1),wf(1926532513,'One-time backfill: website opt-ins → welcome series',1),wf(1927828265,'Tag flag segment contacts Programs = Flag',1)]],
+ ['Workflows',[gwf('b1b41f2b-421d-4cb4-a5e4-a90510ee8b1b','Flag - IG DM - Holiday Cup - HOLIDAY'),wf(1922900136,'Flag - Website Form Submissions',1),wf(1926532513,'One-time backfill: website opt-ins → welcome series',1),wf(1927828265,'Tag flag segment contacts Programs = Flag',1)]],
  ['HubSpot segments',[ls(1798,'SEND | Flag Football',398),ls(1784,'Flag Football | All Contacts',1584),ls(2366,'Flag Football | Active',154),ls(1249,'Clinics Form Submissions',204),ls(1261,'Interest - Form + Pipedrive',753)]]
  ]},
 
@@ -236,7 +236,7 @@ const C=[
  g:[
  ['Funnel pages (go.ftlutd.com)',[pg(UTD,'tournament-5v5-dec-19-2026-resiger','Registration (live)','ok'),pg(UTD,'soccer-youth-5v5-winter-invitational-2026-12-ma','New Meta page (not in GHL)','bad'),pg(UTD,'soccer-youth-5v5-winter-invitational-2026-12-thank-you','New thank-you (not in GHL)','bad'),fn('UgYLN8qztn6IfBv2lFo3','Soccer Rec Tournament 5v5')]],
  ['PlayMetrics links',[pm('fivev5',133683,1630,'Team registration checkout')]],
- ['Workflows',[gwf('f5eddd1b-1387-4d22-8a4e-f447624fd285','FTL UTD Academy - 5v5 tournament - Dec 19 2026'),hook('SX7mZSZYAVr55cy98ssk')]],
+ ['Workflows',[gwf('f5eddd1b-1387-4d22-8a4e-f447624fd285','Soccer Youth - IG DM - 5v5 Winter Invitational Dec 19 - 5V5'),hook('SX7mZSZYAVr55cy98ssk')]],
  ['HubSpot form',[{x:'No HubSpot form yet.'}]],
  ['Google Sheets leads tab',NOSHEET],
  ['Code',[code('soccer-youth-5v5-winter-invitational-2026-12')]]
@@ -250,26 +250,26 @@ const C=[
 {sp:'soccer',name:'Thanksgiving Camp 2026',type:'Camp',st:'ended',when:'Thanksgiving week, Nov 2026',
  g:[
  ['PlayMetrics links',[pm('tg',132262,null,'Camp registration')]],
- ['Workflows',[wf(1929007244,'Email drip 100/hour',1),gwf('ecc31479-1e66-43dd-9771-40af55fd771c','Soccer Juniors - Thanksgiving Soccer Camp')]],
+ ['Workflows',[wf(1929007244,'Email drip 100/hour',1),gwf('ecc31479-1e66-43dd-9771-40af55fd771c','Soccer Youth - IG DM - Thanksgiving Camp - THANKS','draft')]],
  ['HubSpot segments',[ls(2308,'SEND | Soccer parents drip',2300),ls(2113,'Wave 1A (opened last 30 days)',881),ls(2114,'Wave 1B (opened 31–180 days)',1288),ls(2115,'Wave 2 (opened 6–12 months)',4008),sup]],
  ['Emails (HubSpot)',[em(227798647942,'Drip email (sent)')]]
  ]},
 {sp:'soccer',name:'Winter camps + other GHL',type:'Camp',st:'evergreen',when:'No campaign folder yet',
  g:[
- ['Workflows',[gwf('687394a3-00b8-4e72-8846-5b658da538b1','FTL UTD Academy - Three Winter Camps'),gwf('aef48997-8f36-4ccf-98c0-83a9baf09ac2','Soccer Juniors - Winter Soccer Camp'),gwf('593b1431-c430-4904-b851-ef97b4a1f817','FTL UTD Winter League - Registration'),gwf('51fbd75d-5ae6-43cb-8e76-8634ee3c431a','Soccer - Rec Sign Up (Felix 11/19)'),fn('ykwOppvl0H9nKT3nVQ5J','Rec Soccer Camp Thanksgiving 2027 (empty)')]],
+ ['Workflows',[gwf('687394a3-00b8-4e72-8846-5b658da538b1','Soccer Youth - IG DM - Winter Camps (Youth, GK, Elite) - WINTERCAMP'),gwf('aef48997-8f36-4ccf-98c0-83a9baf09ac2','Soccer Youth - IG DM - Winter Soccer Camp - WINTER'),gwf('593b1431-c430-4904-b851-ef97b4a1f817','Hoops - IG DM - Winter League - WINTER'),gwf('1001dd09-a913-4d0d-ab5e-385755aaf951','Hoops - IG DM - Hoops Academy - HOOPS'),gwf('51fbd75d-5ae6-43cb-8e76-8634ee3c431a','Soccer Youth - IG DM - Rec Sign-Up - THANKS'),fn('ykwOppvl0H9nKT3nVQ5J','Rec Soccer Camp Thanksgiving 2027 (empty)')]],
  ]},
 
 {sp:'vb',name:'Holiday Camp',type:'Camp',st:'paused',when:'Dec 21–23, 2026 · ads end Dec 20',
  note:'Ads are paused until Piotr turns them on. Early-bird price ($265, code EARLYBIRD1) ends before Dec 16.',
  g:[
  ['Registration',[lnk('Praxis registration form','https://admin.praxissports.com/#/forms/start/3d1a0aee-7d97-49db-a444-9080812e9306','Praxis'),lnk('Instagram post (flyer)','https://www.instagram.com/p/DgXxV4ijM0u/','instagram')]],
- ['Workflows',[gwf('97656e67-65fb-4028-ab1f-fcfb01e57685','Volleyball - Holiday Camp Registration')]],
+ ['Workflows',[gwf('97656e67-65fb-4028-ab1f-fcfb01e57685','Volleyball - IG DM - Holiday High Performance Camp - HOLIDAY')]],
  ['Meta ads',[ad('888785700492703','120252310207450444','Holiday Camp · Traffic (FTL UTD Youth)'),ad('2003169083902081','120253145051810203','Holiday Camp · Traffic (FTL Volleyball)')]],
  ['Google Sheets leads tab',NOSHEET]
  ]},
 {sp:'vb',name:'Volleyball Thanksgiving Camp 2026',type:'Camp',st:'ended',when:'Nov 2026',
  g:[
- ['Workflows',[gwf('786f25c4-16fa-4213-8596-0f427b27d118','Volleyball - Thanksgiving Camp Registration'),gwf('4e65fd61-bf8f-444b-bd68-6c121a0de37c','FTLVB - Thanksgiving Volleyball Camp','draft')]],
+ ['Workflows',[gwf('786f25c4-16fa-4213-8596-0f427b27d118','Volleyball - IG DM - Thanksgiving Camp - CAMP','draft'),gwf('4e65fd61-bf8f-444b-bd68-6c121a0de37c','Volleyball - IG DM - Thanksgiving Camp (old copy) - THANKSGIVING','draft')]],
  ['HubSpot segments',[ls(2381,'Thanksgiving Camp 2026 | Current + Engaged',3483)]]
  ]},
 {sp:'pro',name:'Street Team · Event Sign-Up',type:'Evergreen',st:'evergreen',when:'Always on · reusable at every event',
@@ -282,7 +282,7 @@ const C=[
  ]},
 {sp:'vb',name:'Volleyball always-on',type:'Evergreen',st:'evergreen',when:'Always on',
  g:[
- ['Workflows',[gwf('4ffcbeee-ae03-4002-af7f-9a5737c4e5cd','Volleyball - Beach Registration'),gwf('4f0d1d15-eea6-4e95-bb7f-fb39ca17bed9','Volleyball - Grass Tournament Registration'),gwf('026f9382-b7ea-4ddb-9abd-8534c8f55005','Volleyball - Private Evaluations Registration'),gwf('ea47c62d-6052-4afb-a072-e9031ddfbc9b','Volleyball - Black Friday Hoodie Sale'),wf(1925675835,'Beach Volleyball interest form',1)]],
+ ['Workflows',[gwf('d6ca3a7f-3b02-48bb-8c4b-00923116f91e','Volleyball - IG DM - Close Out Camp - 2026'),gwf('4ffcbeee-ae03-4002-af7f-9a5737c4e5cd','Volleyball - IG DM - Beach Interest - BEACH'),gwf('4f0d1d15-eea6-4e95-bb7f-fb39ca17bed9','Volleyball - IG DM - Grass Tournament - GRASS'),gwf('026f9382-b7ea-4ddb-9abd-8534c8f55005','Volleyball - IG DM - Private Evaluations - EVAL'),gwf('ea47c62d-6052-4afb-a072-e9031ddfbc9b','Volleyball - IG DM - Black Friday Hoodie - BF','draft'),wf(1925675835,'Beach Volleyball interest form',1)]],
  ['HubSpot segments',[ls(1796,'SEND | Volleyball',544),ls(2365,'Volleyball | Active',1176),ls(1767,'Beach Volleyball Interest',35)]]
  ]}
 ];
