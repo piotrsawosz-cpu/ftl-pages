@@ -143,7 +143,7 @@ const ad=(act,id,t)=>({t,u:`https://adsmanager.facebook.com/adsmanager/manage/ca
 const code=c=>({t:'Hosted page code (GitHub)',u:'https://github.com/piotrsawosz-cpu/ftl-pages/tree/main/'+c,m:'ftl-pages'});
 const hook=(id)=>({t:'GHL inbound webhook',u:'https://services.leadconnectorhq.com/hooks/'+LOC+'/webhook-trigger/'+id,m:'POST only'});
 const sup=ls(2210,'SUPPRESS | Master (always exclude)',22058);
-const FLAGSH='1sFifbulAEVQ8ZDGLPeUogFJMeRV9X_Msg6pf7Vd2haw',SOCSH='1VuKMOby3gwwDWu4_-kFS4vDN4qolOo6lOY1N8gaDVrg';
+const FLAGSH='1sFifbulAEVQ8ZDGLPeUogFJMeRV9X_Msg6pf7Vd2haw',SOCSH='10aFb8F2cjvSrF-9gz6M2UZoq-46k3DanYJuGoxBeiLY';
 const sh=(id,gid,t,file)=>[{t,u:`https://docs.google.com/spreadsheets/d/${id}/edit?gid=${gid}#gid=${gid}`,m:file}];
 const NOSHEET=[{x:'No leads tab yet.'}];
 const lnk=(t,u,m,s)=>({t,u,m,s});
@@ -242,7 +242,7 @@ const C=[
  ['HubSpot form',fm('94b28943-64a4-4c9d-a9d3-2194b084418b','Soccer - Juniors Rec winter 2026-27')],
  ['Workflows',[wf(1937484912,'Sign-up → lead email, confirmation + text, call task, R1–R4',1),gwf('407dbc43-27f1-406e-b007-103be147a8d5','SOCCER REC - Season - Winter Registration'),hook('olYBWSQPSAYwclEIigj9')]],
  ['HubSpot segments',[ls(225,'Juniors Rec - Signups',405),ls(1070,'Juniors Rec - Interested, Not Joined',419),ls(1794,'SEND | Soccer Academy',539),sup]],
- ['Google Sheets leads tab',sh(SOCSH,0,'Winter Rec Registration','Lead Soccer Rec')],
+ ['Google Sheets leads tab',sh(SOCSH,0,'Winter Rec Registration','Lead Soccer')],
  ['Meta ads & code',[ad('1739274370631444','52589803804412','Soccer Youth Winter · Leads (FTL Soccer Academy)'),ad('888785700492703','120252310182130444','Earlier copy (FTL UTD Youth)'),code('juniors-rec-winter-2027')]]
  ]},
 {sp:'soccer',name:'5v5 Winter Invitational',type:'Tournament',st:'live',when:'Sat Dec 19, 2026',
