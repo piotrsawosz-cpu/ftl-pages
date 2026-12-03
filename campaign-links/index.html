@@ -165,16 +165,16 @@ const C=[
  ['Meta ads & code',[ad('888785700492703','120252271626050444','Margate Clinic Dec 5 · Leads'),code('flag-clinic-margate-2026-12')]]
  ]},
 {sp:'flag',name:'Flag Winter Camp',type:'Camp',st:'live',when:'Dec 28–30, 2026 · AutoNation Field, Davie',
- issues:['Lead countdown 1939402794 is live, so it was not rebuilt: in each “On time” branch add <b>List membership → not a member of list 2482</b>, so registered families stop getting “please register” emails.'],
+ issues:['Lead countdown 1939402794 is live without a “stop when registered” guard (Registered list 2575).','New relay 685788a3 is a draft: map the sample request, then publish; only then push the rebuilt pages (they post to the new relay).','SMS page flag-winter-camp-2026-12-sms not in GHL yet; PlayMetrics has no SMS attribution link yet (falls back to the website link).'],
  g:[
- ['Funnel pages (go.ftlflag.com)',[pg(FLAG,'flag-winter-camp-2026-12-ma','Meta Ads','ok'),pg(FLAG,'flag-winter-camp-2026-12-em','Email','ok'),pg(FLAG,'flag-winter-camp-2026-12-os','Organic social','ok'),pg(FLAG,'flag-winter-camp-2026-12-web','Website','ok'),pg(FLAG,'flag-winter-camp-2026-12-fl','Flyer QR','ok'),fn('odVPrkx75gZzXwn4GOdc','Camp Winter Camp Dec 2026')]],
+ ['Funnel pages (go.ftlflag.com)',[pg(FLAG,'flag-winter-camp-2026-12-ma','Meta Ads','ok'),pg(FLAG,'flag-winter-camp-2026-12-em','Email','ok'),pg(FLAG,'flag-winter-camp-2026-12-os','Organic social','ok'),pg(FLAG,'flag-winter-camp-2026-12-web','Website','ok'),pg(FLAG,'flag-winter-camp-2026-12-fl','Flyer QR','ok'),pg(FLAG,'flag-winter-camp-2026-12-sms','SMS (not in GHL yet)','bad'),fn('odVPrkx75gZzXwn4GOdc','Camp Winter Camp Dec 2026')]],
  ['Thank-you page',[pg(FLAG,'flag-winter-camp-2026-12-thank-you','Thank-you (all channels, ?ch=)','ok')]],
  ['PlayMetrics links',[pm('flag',134885,1667,'Meta'),pm('flag',134885,1668,'Email'),pm('flag',134885,1669,'Organic'),pm('flag',134885,1670,'Website'),pm('flag',134885,1671,'Flyer QR')]],
  ['Short links & redirects',[{x:'None.'}]],
  ['HubSpot form',fm('fa789180-cac2-4fcf-975a-63cbbda87f99','Flag - Winter camp Dec 28-30 2026')],
- ['Workflows',[wf(1939402794,'Camp emails + texts countdown (leads)',1),wf(1940631188,'PlayMetrics welcome email + text (registered)',0),wf(1940643483,'Deal → Registration Paid when on PlayMetrics',0),gwf('4842c211-41d4-4ee5-989d-6250c2004591','Flag - Camp - Winter Camp - Dec 2026 - Interest From'),hook('7KcfDFT0pPrmQbem9TcW')]],
- ['HubSpot segments',[ls(2488,'Davie Camp Dec 2026 Sign-ups (static)',0),sup]],
- ['Google Sheets leads tab',sh(FLAGSH,352730869,'Winter Camp - Dec 2026','Lead Flag Football')],
+ ['Workflows',[wf(1939402794,'Camp emails + texts countdown (leads)',1),wf(1940631188,'PlayMetrics welcome email + text (registered)',0),wf(1940643483,'Deal → Registration Paid when on PlayMetrics',0),gwf('685788a3-fb78-4d39-9e15-492acca6a649','Flag - Camp - Winter Camp - Dec 2026 - Interest Form (new relay)','draft'),hook('c94d5b4f-1a83-501b-a044-a8335d1b846e'),gwf('4842c211-41d4-4ee5-989d-6250c2004591','Old relay (template, used by live pages until switch)'),hook('7KcfDFT0pPrmQbem9TcW')]],
+ ['HubSpot segments',[ls(2574,'Flag - Camp - Winter Camp - Dec 2026 - Leads'),ls(2575,'Flag - Camp - Winter Camp - Dec 2026 - Registered'),ls(2576,'Flag - Camp - Winter Camp - Dec 2026 - Promo Audience'),ls(2488,'Davie Camp Dec 2026 Sign-ups (static)',0),sup]],
+ ['Google Sheets leads tab',[...sh(FLAGSH,140981006,'Camp - Winter Camp - Dec 2026 (new relay)','Lead Flag Football'),...sh(FLAGSH,352730869,'Winter Camp - Dec 2026 (old)','Lead Flag Football')]],
  ['Emails (HubSpot)',[em(229002302810,'C1 Confirmation'),em(229003241325,'H1 D-5'),em(229002302813,'H2 D-4'),em(229002302816,'H3 D-3 Packing list'),em(228995334165,'H4 D-1'),em(229003241331,'H5 Day of'),em(229171268389,'W1 Welcome (registered)')]],
  ['Code',[code('flag-winter-camp-2026-12')]]
  ]},
