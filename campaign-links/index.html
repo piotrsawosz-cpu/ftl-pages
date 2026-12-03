@@ -165,7 +165,7 @@ const C=[
  ['Meta ads & code',[ad('888785700492703','120252271626050444','Margate Clinic Dec 5 · Leads'),code('flag-clinic-margate-2026-12')]]
  ]},
 {sp:'flag',name:'Flag Winter Camp',type:'Camp',st:'live',when:'Dec 28–30, 2026 · AutoNation Field, Davie',
- issues:['Warm-up drip 1942279961 (youth.ftlutd.com, Flag - All in 6 batches, Dec 7–23, within caps) replaces the 5 promo list sends: publish its 4 emails, then turn it on before Mon Dec 7.','Dec 3: flows rebuilt and ON (Lead Flow with New Lead deal, Registered - Welcome + Get Ready with Paid deal for non-leads, Deals - Move to Registration Paid). Piotr to delete 4 locked OFF leftovers: Deals - Create, old Deals - Move draft, 2 ZZ test flows.','Dec 3: pages run the new form flow (Hidden Form shows a message, the code redirects to the thank-you step), still posting to the old webhook 7KcfDFT0. New relay 685788a3 is a draft: map the sample request, publish, then switch the pages to it. Live check: -web all pass; -ma lead + redirect pass but GHL forms/submit (funnel opt-in count) not seen.','Flyers + email previews: https://claude.ai/artifact/TgKwqzXgjFVh65hd8bTCFB','IG DM WINTER bd3c241c is a draft: pick the flyer post in the trigger ("Post is"), then publish. Flyer pill must say Comment "WINTER" (campaign keyword was CAMP).','SMS page flag-winter-camp-2026-12-sms not in GHL yet; PlayMetrics has no SMS attribution link yet (falls back to the website link).'],
+ issues:['Warm-up drip 1942279961 (youth.ftlutd.com, Dec 7–23) replaces the promo list sends. Since Dec 3 it shares the youth caps with the soccer and volleyball drips (plan warmup-youth-2026-12.json) and also sends H1 Holiday Cup on Dec 7/9. Publish H1 + E1–E4, re-run assign Sun Dec 6, turn all 3 drips on (enroll existing contacts) before Mon Dec 7.','Dec 3: flows rebuilt and ON (Lead Flow with New Lead deal, Registered - Welcome + Get Ready with Paid deal for non-leads, Deals - Move to Registration Paid). Piotr to delete 4 locked OFF leftovers: Deals - Create, old Deals - Move draft, 2 ZZ test flows.','Dec 3: pages run the new form flow (Hidden Form shows a message, the code redirects to the thank-you step), still posting to the old webhook 7KcfDFT0. New relay 685788a3 is a draft: map the sample request, publish, then switch the pages to it. Live check: -web all pass; -ma lead + redirect pass but GHL forms/submit (funnel opt-in count) not seen.','Flyers + email previews: https://claude.ai/artifact/TgKwqzXgjFVh65hd8bTCFB','IG DM WINTER bd3c241c is a draft: pick the flyer post in the trigger ("Post is"), then publish. Flyer pill must say Comment "WINTER" (campaign keyword was CAMP).','SMS page flag-winter-camp-2026-12-sms not in GHL yet; PlayMetrics has no SMS attribution link yet (falls back to the website link).'],
  g:[
  ['Funnel pages (go.ftlflag.com)',[pg(FLAG,'flag-winter-camp-2026-12-ma','Meta Ads','ok'),pg(FLAG,'flag-winter-camp-2026-12-em','Email','ok'),pg(FLAG,'flag-winter-camp-2026-12-os','Organic social','ok'),pg(FLAG,'flag-winter-camp-2026-12-web','Website','ok'),pg(FLAG,'flag-winter-camp-2026-12-fl','Flyer QR','ok'),pg(FLAG,'flag-winter-camp-2026-12-sms','SMS (not in GHL yet)','bad'),fn('odVPrkx75gZzXwn4GOdc','Camp Winter Camp Dec 2026')]],
  ['Thank-you page',[pg(FLAG,'flag-winter-camp-2026-12-thank-you','Thank-you (all channels, ?ch=)','ok')]],
@@ -185,11 +185,11 @@ const C=[
  ['Short links & redirects',[lnk('SMS: go.ftlflag.com/holiday-cup-sms → Zorts (sms UTMs)','https://go.ftlflag.com/holiday-cup-sms','301','redir')]],
  ['Registration (after opt-in)',[lnk('Zorts: Holiday Cup team registration','https://zortssports.com/join/tournament/27953','tournament 27953')]],
  ['HubSpot form',fm('de2467ec-f9bb-4fe0-84c7-38c8566e01d4','Flag - Tournament - Holiday Cup - Dec 2026 - Interest Form')],
- ['Workflows',[wf(1941480618,'Lead Flow: lead email (Piotr + Alain), C1, T1 text',0),gwf('a1db29e8-8212-4d6b-be5a-0c21ead6c1fa','Flag - Tournament - Holiday Cup - Dec 2026 - Interest Form','draft'),hook('a629b2b2-a5a3-577d-b6cd-d4c48fe1b8f8')]],
+ ['Workflows',[wf(1941480618,'Lead Flow: lead email (Piotr + Alain), C1, T1 text',0),wf(1942279961,'Warm-up drip (Flag): H1 to batches 1–2, shared youth caps',0),gwf('a1db29e8-8212-4d6b-be5a-0c21ead6c1fa','Flag - Tournament - Holiday Cup - Dec 2026 - Interest Form','draft'),hook('a629b2b2-a5a3-577d-b6cd-d4c48fe1b8f8')]],
  ['HubSpot segments',[ls(2564,'Holiday Cup - Leads',0),ls(2565,'Holiday Cup - Promo Audience'),sup]],
  ['Google Sheets leads tab',sh(FLAGSH,1594124632,'Tournament - Holiday Cup - Dec 2026','Lead Flag Football')],
  ['Meta ads',[ad('888785700492703','120252344502920444','Holiday Cup · Leads · 30 mi Miami–Boca · paused (FTL Flag)')]],
- ['Emails (HubSpot)',[em(229276683165,'C1 Confirmation (Zorts steps)')]],
+ ['Emails (HubSpot)',[em(229276683165,'C1 Confirmation (Zorts steps)'),em(229404408720,'H1 Warm-up: enter a team by Dec 10 (Dec 7/9)')]],
  ['Code',[code('flag-holiday-cup-2026-12')]]
  ]},
 {sp:'flag',name:'Free Clinic Dec 29',type:'Clinic',st:'setup',when:'Tue Dec 29, 2026',
@@ -240,8 +240,8 @@ const C=[
  ['PlayMetrics links',[pm('jr',134499,1648,'Meta'),pm('jr',134499,1649,'Email'),pm('jr',134499,1645,'Organic'),pm('jr',134499,1646,'Website'),pm('jr',134499,1647,'Flyer QR')]],
  ['Short links & redirects',[{x:'None.'}]],
  ['HubSpot form',fm('94b28943-64a4-4c9d-a9d3-2194b084418b','Soccer - Juniors Rec winter 2026-27')],
- ['Workflows',[wf(1937484912,'Sign-up → lead email, confirmation + text, call task, R1–R4',1),gwf('407dbc43-27f1-406e-b007-103be147a8d5','SOCCER REC - Season - Winter Registration'),hook('olYBWSQPSAYwclEIigj9')]],
- ['HubSpot segments',[ls(225,'Juniors Rec - Signups',405),ls(1070,'Juniors Rec - Interested, Not Joined',419),ls(1794,'SEND | Soccer Academy',539),sup]],
+ ['Workflows',[wf(1937484912,'Sign-up → lead email, confirmation + text, call task, R1–R4',1),wf(1942478149,'Warm-up drip (Soccer Youth): S1 Dec 7/9/11 to Soccer Youth - Engaged, skips leads + registrants',0),gwf('407dbc43-27f1-406e-b007-103be147a8d5','SOCCER REC - Season - Winter Registration'),hook('olYBWSQPSAYwclEIigj9')]],
+ ['HubSpot segments',[ls(2877,'Soccer Youth - Season - Recreational Soccer Academy - Winter 2026-27 - Leads'),ls(225,'Juniors Rec - Signups',405),ls(1070,'Juniors Rec - Interested, Not Joined',419),ls(1794,'SEND | Soccer Academy',539),sup]],
  ['Google Sheets leads tab',sh(SOCSH,0,'Winter Rec Registration','Lead Soccer')],
  ['Meta ads & code',[ad('1739274370631444','52589803804412','Soccer Youth Winter · Leads (FTL Soccer Academy)'),ad('888785700492703','120252310182130444','Earlier copy (FTL UTD Youth)'),code('juniors-rec-winter-2027')]]
  ]},
@@ -250,7 +250,8 @@ const C=[
  g:[
  ['Funnel pages (go.ftlutd.com)',[pg(UTD,'tournament-5v5-dec-19-2026-resiger','Registration (live)','ok'),pg(UTD,'soccer-youth-5v5-winter-invitational-2026-12-ma','New Meta page (not in GHL)','bad'),pg(UTD,'soccer-youth-5v5-winter-invitational-2026-12-thank-you','New thank-you (not in GHL)','bad'),fn('UgYLN8qztn6IfBv2lFo3','Soccer Rec Tournament 5v5')]],
  ['PlayMetrics links',[pm('fivev5',133683,1630,'Team registration checkout')]],
- ['Workflows',[gwf('f5eddd1b-1387-4d22-8a4e-f447624fd285','Soccer Youth - IG DM - 5v5 Winter Invitational Dec 19 - 5V5'),hook('SX7mZSZYAVr55cy98ssk')]],
+ ['Workflows',[wf(1942478149,'Warm-up drip (Soccer Youth): S2 Dec 14/16, S3 last call Dec 17/18',0),gwf('f5eddd1b-1387-4d22-8a4e-f447624fd285','Soccer Youth - IG DM - 5v5 Winter Invitational Dec 19 - 5V5'),hook('SX7mZSZYAVr55cy98ssk')]],
+ ['Emails (HubSpot)',[em(229406743104,'S2 5v5 Winter Invitational'),em(229401713748,'S3 Last call this Saturday')]],
  ['HubSpot form',[{x:'No HubSpot form yet.'}]],
  ['Google Sheets leads tab',NOSHEET],
  ['Code',[code('soccer-youth-5v5-winter-invitational-2026-12')]]
@@ -277,7 +278,8 @@ const C=[
  note:'Ads are paused until Piotr turns them on. Early-bird price ($265, code EARLYBIRD1) ends before Dec 16.',
  g:[
  ['Registration',[lnk('Praxis registration form','https://admin.praxissports.com/#/forms/start/3d1a0aee-7d97-49db-a444-9080812e9306','Praxis'),lnk('Instagram post (flyer)','https://www.instagram.com/p/DgXxV4ijM0u/','instagram')]],
- ['Workflows',[gwf('97656e67-65fb-4028-ab1f-fcfb01e57685','Volleyball - IG DM - Holiday High Performance Camp - HOLIDAY')]],
+ ['Workflows',[wf(1942477314,'Warm-up drip (Volleyball): V1 Dec 7–14, V2 early bird last day Dec 16, V3 Dec 18',0),gwf('97656e67-65fb-4028-ab1f-fcfb01e57685','Volleyball - IG DM - Holiday High Performance Camp - HOLIDAY')]],
+ ['Emails (HubSpot)',[em(229401713751,'V1 Announce ($265 early bird)'),em(229404408713,'V2 Early bird ends today'),em(229404408716,'V3 Starts Monday')]],
  ['Meta ads',[ad('888785700492703','120252310207450444','Holiday Camp · Traffic (FTL UTD Youth)'),ad('2003169083902081','120253145051810203','Holiday Camp · Traffic (FTL Volleyball)')]],
  ['Google Sheets leads tab',NOSHEET]
  ]},
